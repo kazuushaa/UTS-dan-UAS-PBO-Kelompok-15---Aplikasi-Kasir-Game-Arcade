@@ -1,1 +1,1 @@
-# UTS-PBO-Kelompok-15---Aplikasi-Kasir-Game-Arcade
+# UTS dan UAS-PBO-Kelompok-15---Aplikasi-Kasir-Game-Arcade
