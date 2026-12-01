@@ -1,4 +1,4 @@
-## UTS dan UAS - PBO - Kelompok-15 - Aplikasi Kasir Game Arcade
+## UAS - PBO - Kelompok-15 - Aplikasi Kasir Game Arcade
 
 
 RENALDI CHANDRA - 825250116\
