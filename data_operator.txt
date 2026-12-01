@@ -1,0 +1,3 @@
+Aldi,Pos1
+Sha,Pos2
+Nicky,Pos1

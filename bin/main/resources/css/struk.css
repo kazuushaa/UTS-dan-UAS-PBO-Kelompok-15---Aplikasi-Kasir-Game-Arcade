@@ -1,0 +1,221 @@
+/* ==========================================================================
+   STRUK / THERMAL RECEIPT STYLING (HTML)
+   ========================================================================== */
+
+body.receipt-body {
+    background-color: #eef2f5;
+    font-family: 'Courier New', Courier, 'Lucida Console', Monaco, monospace;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #111111;
+    margin: 0;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.receipt-container {
+    background-color: #ffffff;
+    width: 320px;
+    max-width: 100%;
+    padding: 24px 18px 28px 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    border-radius: 2px;
+}
+
+/* Header */
+.receipt-header {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.receipt-header .store-name {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* Meta info (Member, Time, Trx ID) */
+.receipt-meta {
+    font-size: 11.5px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.receipt-meta .meta-row {
+    margin: 2px 0;
+}
+
+.receipt-meta .receipt-id {
+    margin-top: 4px;
+}
+
+/* Products Table */
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 6px 0;
+    font-size: 11.5px;
+}
+
+.receipt-table thead {
+    border-top: 1px dotted #333333;
+    border-bottom: 1px solid #111111;
+}
+
+.receipt-table tr {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: 3px 0;
+}
+
+.receipt-table th {
+    font-weight: bold;
+    padding: 4px 0;
+}
+
+.receipt-table td {
+    padding: 3px 0;
+    vertical-align: top;
+}
+
+/* Column ordering & layout:
+   In Java itemRows:
+   td 1 = Nama item + detail
+   td 2 = Qty
+   td 3 = Price (Harga)
+   td 4 = Subtotal
+   In Image: Products | Price | Qty | Sub-total
+*/
+.receipt-table th:nth-child(1),
+.receipt-table td:nth-child(1) {
+    order: 1;
+    flex: 2.1;
+    text-align: left;
+    word-break: break-word;
+    padding-right: 4px;
+}
+
+.receipt-table th:nth-child(3),
+.receipt-table td:nth-child(3) {
+    order: 2;
+    flex: 1.1;
+    text-align: right;
+    white-space: nowrap;
+    padding-right: 4px;
+}
+
+.receipt-table th:nth-child(2),
+.receipt-table td:nth-child(2) {
+    order: 3;
+    flex: 0.5;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.receipt-table th:nth-child(4),
+.receipt-table td:nth-child(4) {
+    order: 4;
+    flex: 1.2;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.receipt-table .item-detail {
+    display: block;
+    font-size: 10px;
+    color: #555555;
+    margin-top: 1px;
+}
+
+/* Summary: Discount & Total */
+.receipt-summary {
+    border-top: 1px dotted #333333;
+    margin-top: 8px;
+    padding-top: 8px;
+    font-size: 12px;
+}
+
+.receipt-summary .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 3px 0;
+}
+
+.receipt-summary .total-row {
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Payment Method divider with middle label */
+.payment-divider {
+    position: relative;
+    text-align: center;
+    margin: 14px 0 8px 0;
+    font-size: 11px;
+}
+
+.payment-divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    border-top: 1px dotted #444444;
+    z-index: 1;
+}
+
+.payment-divider span {
+    position: relative;
+    background: #ffffff;
+    padding: 0 8px;
+    z-index: 2;
+    color: #333333;
+}
+
+/* Payment details table */
+.payment-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-bottom: 10px;
+}
+
+.payment-table td {
+    padding: 2px 0;
+}
+
+.payment-table .text-right {
+    text-align: right;
+}
+
+/* Footer / Operator Info */
+.receipt-footer-info {
+    border-top: 1px dotted #333333;
+    padding-top: 8px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    line-height: 1.4;
+}
+
+.receipt-footer-info .info-row {
+    margin: 2px 0;
+}
+
+.receipt-footer-info .store-sub {
+    margin-top: 4px;
+}
+
+/* Bottom greeting */
+.receipt-greeting {
+    text-align: center;
+    font-weight: bold;
+    font-size: 12.5px;
+    margin-top: 22px;
+    letter-spacing: 0.5px;
+}

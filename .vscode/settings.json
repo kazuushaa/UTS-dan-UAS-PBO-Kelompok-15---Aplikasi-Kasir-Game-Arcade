@@ -1,0 +1,21 @@
+{
+    "java.project.sourcePaths": ["src"],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "c:\\javasdk27\\lib\\javafx.base.jar",
+        "c:\\javasdk27\\lib\\javafx.controls.jar",
+        "c:\\javasdk27\\lib\\javafx.fxml.jar",
+        "c:\\javasdk27\\lib\\javafx.graphics.jar",
+        "c:\\javasdk27\\lib\\javafx.media.jar",
+        "c:\\javasdk27\\lib\\javafx.swing.jar",
+        "c:\\javasdk27\\lib\\javafx.web.jar",
+        "c:\\javasdk27\\lib\\javafx-swt.jar",
+        "c:\\javasdk27\\lib\\jdk.jsobject.jar",
+        "c:\\javasdk27\\lib\\jfx.incubator.input.jar",
+        "c:\\javasdk27\\lib\\jfx.incubator.richtext.jar",
+        "c:\\javasdk27\\lib\\postgresql-42.7.144.jar"
+    ],
+    "git.enabled": false,
+    "git.decorations.enabled": false
+}

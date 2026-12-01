@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.TransaksiTableController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+    <children>
+        <GridPane hgap="10.0" minHeight="-Infinity" vgap="8.0">
+            <padding>
+                <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+            </padding>
+            <columnConstraints>
+                <ColumnConstraints minWidth="130.0" prefWidth="130.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="550.0" />
+            </columnConstraints>
+            <children>
+                <Label text="No. Struk:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="noStrukField" maxWidth="200.0" promptText="001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Operator Kasir:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="operatorComboBox" prefWidth="320.0" promptText="-- Pilih Operator --" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Pilih Token:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <children>
+                        <ComboBox fx:id="produkComboBox" prefWidth="280.0" promptText="-- Pilih Token --" />
+                        <Button minWidth="-Infinity" onAction="#handleAddProduk" styleClass="custom-button" text="Add" />
+                        <Button minWidth="-Infinity" onAction="#handleRemoveProduk" styleClass="btn-danger" text="Remove" />
+                    </children>
+                </HBox>
+
+                <Label text="Keranjang Belanja:" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.valignment="TOP">
+                    <padding><Insets top="6.0" /></padding>
+                </Label>
+                <ListView fx:id="cartListView" fixedCellSize="26.0" maxHeight="50.0" minHeight="50.0" prefHeight="50.0" styleClass="cart-list" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Label text="Metode Pembayaran:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <HBox spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                    <children>
+                        <fx:define>
+                            <ToggleGroup fx:id="metodeGroup" />
+                        </fx:define>
+                        <RadioButton fx:id="tunaiRadio" selected="true" text="Tunai (Cash)" toggleGroup="$metodeGroup" />
+                        <RadioButton fx:id="qrRadio" text="QRIS / Cashless" toggleGroup="$metodeGroup" />
+                    </children>
+                </HBox>
+
+                <!-- Box Pembayaran Tunai -->
+                <GridPane fx:id="tunaiBox" hgap="10.0" vgap="6.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="5">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="130.0" prefWidth="130.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="550.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Nominal Bayar (Rp):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <HBox spacing="10.0" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <children>
+                                <TextField fx:id="bayarField" prefWidth="180.0" promptText="Misal: 50000" />
+                                <Label fx:id="lblKembalian" text="Kembalian: Rp 0" style="-fx-font-weight: bold; -fx-text-fill: #27ae60;" />
+                            </children>
+                        </HBox>
+                    </children>
+                </GridPane>
+
+                <!-- Box Pembayaran QRIS -->
+                <GridPane fx:id="qrBox" hgap="10.0" vgap="6.0" managed="false" visible="false" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="5">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="130.0" prefWidth="130.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="550.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Provider:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="providerComboBox" prefWidth="200.0" value="BCA" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="BCA" />
+                                    <String fx:value="Mandiri" />
+                                    <String fx:value="GoPay" />
+                                    <String fx:value="OVO" />
+                                    <String fx:value="DANA" />
+                                    <String fx:value="ShopeePay" />
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+
+                        <Label text="Remarks:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="remarksField" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    </children>
+                </GridPane>
+
+                <HBox spacing="15.0" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="6">
+                    <children>
+                        <Label fx:id="lblTotal" styleClass="total-label" text="TOTAL: Rp 0" />
+                        <Button onAction="#handleSubmit" styleClass="btn-success" text="Bayar &amp; Simpan" />
+                        <Button onAction="#handleCetakStruk" styleClass="custom-button" text="Cetak Struk (HTML)" />
+                        <Button onAction="#handleDelete" styleClass="btn-danger" text="Hapus Log" />
+                        <Button onAction="#handleClear" styleClass="sidebar-button" text="Reset Form" />
+                    </children>
+                </HBox>
+
+                <Label fx:id="lblStatus" text="" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="7" />
+            </children>
+        </GridPane>
+
+        <TableView fx:id="transaksiTable" minHeight="120.0" prefHeight="200.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn prefWidth="90.0" text="No. Struk">
+                    <cellValueFactory><PropertyValueFactory property="noStruk" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="160.0" text="Tanggal &amp; Waktu">
+                    <cellValueFactory><PropertyValueFactory property="tanggalWaktu" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="120.0" text="Total (Rp)">
+                    <cellValueFactory><PropertyValueFactory property="total" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="130.0" text="Metode">
+                    <cellValueFactory><PropertyValueFactory property="metode" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="130.0" text="Operator">
+                    <cellValueFactory><PropertyValueFactory property="namaOperator" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="100.0" text="Terminal">
+                    <cellValueFactory><PropertyValueFactory property="terminalOperator" /></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </children>
+</VBox>

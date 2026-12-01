@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt #003</title>
+    <link rel="stylesheet" href="src/main/resources/css/struk.css">
+</head>
+<body class="receipt-body">
+    <div class="receipt-container">
+        <!-- Store Header (Tanpa Logo & Barcode) -->
+        <div class="receipt-header">
+            <h2 class="store-name">ARCADE GAME</h2>
+        </div>
+
+        <!-- Meta Information -->
+        <div class="receipt-meta">
+            <div class="meta-row">Time: 25-11-2026 14:11:21</div>
+            <div class="meta-row receipt-id">003</div>
+        </div>
+
+        <!-- Products Table -->
+        <table class="receipt-table">
+            <thead>
+                <tr>
+                    <th class="col-product">Products</th>
+                    <th class="col-qty">Qty</th>
+                    <th class="col-price">Price</th>
+                    <th class="col-subtotal">Sub-total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Token TZ 20k<span class='item-detail'>Item Reguler (20 Token)</span></td><td class='text-center'>2</td><td class='text-right'>Rp 20,000</td><td class='text-right'>Rp 40,000</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Summary: Discount & Total -->
+        <div class="receipt-summary">
+            <div class="summary-row">
+                <span>Discount</span>
+                <span class="text-right">Rp 0</span>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span class="text-right">Rp 40,000</span>
+            </div>
+        </div>
+
+        <!-- Payment Method Divider -->
+        <div class="payment-divider">
+            <span>Payment Method</span>
+        </div>
+
+        <!-- Payment Detail Table -->
+        <table class="payment-table">
+            <tr>
+                <td>Tunai</td>
+                <td class="text-right">Rp 40,000</td>
+            </tr>
+            <tr><td>Bayar (Tunai)</td><td class='text-right'>Rp 50,000</td></tr><tr><td>Kembalian</td><td class='text-right'>Rp 10,000</td></tr>
+        </table>
+
+        <!-- Footer / Operator Info -->
+        <div class="receipt-footer-info">
+            <div class="info-row">Operator : Aldi</div>
+            <div class="info-row">Terminal: Pos1</div>
+            <div class="info-row store-sub">Indonesia ARCADE GAME</div>
+        </div>
+
+        <!-- Bottom Greeting -->
+        <div class="receipt-greeting">
+            THANK YOU VERY MUCH!
+        </div>
+    </div>
+</body>
+</html>
